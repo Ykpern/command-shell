@@ -1,0 +1,10 @@
+{
+  "commands": [
+    "ls",
+    "cd docs",
+    "ls",
+    "echo hello",
+    "cd ../../",
+    "unknown"
+  ]
+}
