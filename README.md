@@ -8,20 +8,30 @@ A local command interpreter provides a compact exercise in parsing, state and pa
 
 The shell model interprets a small command vocabulary and keeps virtual current-directory state. The independent parser uses shlex to tokenize strings, checks an explicit allowlist and rejects paths that would escape the virtual root.
 
+### Non-executing command parser
+
+The virtual parser checks a small command allowlist and normalizes directory components without launching shell programs.
+
 ```mermaid
 flowchart TD
-    A["Command text sequence"]
-    B["Replay virtual shell state"]
-    C["Validate arguments and virtual paths"]
-    D["Accepted command transcript"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
+    START["Initialize virtual root and transcript"] --> A
+    A["Command text and virtual cwd"] --> B["Tokenize using shlex"]
+    B --> C{"Known nonempty command?"}
+    C -->|No| X["Record rejected command"]
+    C -->|Yes| D{"Directory change?"}
+    D -->|No| E["Record accepted command without executing OS process"]
+    D -->|Yes| F{"Exactly one path argument?"}
+    F -->|No| X
+    F -->|Yes| G["Walk absolute or relative path components"]
+    G --> H{"Parent traversal escapes virtual root?"}
+    H -->|Yes| X
+    H -->|No| I["Update virtual cwd"]
+    I --> E
+    E --> J{"More commands?"}
+    X --> J
+    J -->|Yes| A
+    J -->|No| K["Transcript and rejection count"]
 ```
-
-The two branches use the same input. `command_parser.py` contributes its own findings to the report assembled by `shell_transcript.py`, so the results can be inspected side by side.
 
 ## Getting started
 
