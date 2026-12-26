@@ -1,0 +1,28 @@
+[
+  {
+    "id": "baseline",
+    "scenario": {
+      "commands": [
+        "ls",
+        "cd docs",
+        "ls",
+        "echo hello",
+        "cd ../../",
+        "unknown"
+      ]
+    }
+  },
+  {
+    "id": "repeat",
+    "scenario": {
+      "commands": [
+        "ls",
+        "cd docs",
+        "ls",
+        "echo hello",
+        "cd ../../",
+        "unknown"
+      ]
+    }
+  }
+]
